@@ -61,4 +61,13 @@
   display: flex;
   align-items: center;
   will-change: opacity, transform;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .container { height: 300vh; }
+  .containerCompact { height: 200vh; }
+
+  .heroContent { align-items: flex-end; }
 }
