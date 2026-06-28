@@ -1,0 +1,337 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  background: #06040e;
+}
+
+/* ── ESCENA ── */
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── FOTO centrada full height ── */
+.photoBg {
+  position: absolute;
+  inset: -5%;          /* margen extra para que el translate no muestre bordes */
+  z-index: 1;
+  will-change: transform;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% center;
+  display: block;
+}
+
+/* fade izquierda */
+.photoOverlayLeft {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(6, 4, 14, 0.92) 0%,
+    rgba(6, 4, 14, 0.5) 20%,
+    transparent 45%,
+    transparent 55%,
+    rgba(6, 4, 14, 0.65) 75%,
+    rgba(6, 4, 14, 0.97) 100%
+  );
+}
+
+/* fade derecha más fuerte para leer el texto */
+.photoOverlayRight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(6, 4, 14, 0.88) 0%,
+    rgba(6, 4, 14, 0.4) 35%,
+    transparent 60%
+  );
+}
+
+/* fade abajo */
+.photoOverlayBottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 4, 14, 0.85) 0%,
+    transparent 30%
+  );
+}
+
+/* ── LETRA GIGANTE de fondo ── */
+.bigLetter {
+  position: absolute;
+  right: -2rem;
+  top: 50%;
+  /* el translate Y base se mezcla con el JS via style inline — usamos margin-top */
+  margin-top: -0.52em;
+  will-change: transform;
+  z-index: 2;
+  font-size: clamp(18rem, 36vw, 42rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(180, 100, 255, 0.28);
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 80px rgba(180, 100, 255, 0.2));
+}
+
+/* ── LABEL VERTICAL izquierda ── */
+.sideLabel {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center center;
+  z-index: 10;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: rgba(180, 100, 255, 0.4);
+  white-space: nowrap;
+}
+
+/* ── CONTENIDO principal (derecha) ── */
+.content {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 52%;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3.5rem 3rem 2rem;
+  gap: 0.9rem;
+}
+
+/* encabezado */
+.headingSmall {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-shadow: 0 0 12px rgba(180, 100, 255, 0.7);
+  margin-bottom: 0.25rem;
+}
+
+.headingBig {
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-style: normal;
+}
+
+.headingBig em {
+  font-style: normal;
+  background: linear-gradient(135deg, #d4a8ff 0%, #ff6ec7 60%, #ff2d9b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.headingDistort {
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.55);
+  text-transform: uppercase;
+  font-style: italic;
+  line-height: 1;
+  /* efecto perspectiva/distort */
+  transform: scaleY(1.15) skewX(-4deg);
+  transform-origin: left;
+  display: inline-block;
+}
+
+/* divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(180, 100, 255, 0.5);
+  letter-spacing: 0.1em;
+  flex-wrap: wrap;
+}
+
+.divIcon {
+  color: var(--accent2);
+  font-size: 0.7rem;
+}
+
+/* bio */
+.bioBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 420px;
+}
+
+.bioBlock p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+/* ABOUT */
+.aboutBlock {
+  line-height: 0.95;
+  margin-top: 0.25rem;
+}
+
+.aboutOutline {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(180, 100, 255, 0.35);
+  display: block;
+}
+
+.aboutSolid {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  background: linear-gradient(135deg, #d4a8ff, #ff2d9b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: block;
+  text-shadow: none;
+  filter: drop-shadow(0 0 20px rgba(255, 45, 155, 0.5));
+}
+
+/* slash decorativo */
+.slashRow {}
+
+.slashBig {
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: rgba(180, 100, 255, 0.35);
+  line-height: 1;
+}
+
+/* bottom row */
+.bottomRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.trendingLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: #22c55e;
+}
+
+.trendingDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+.ctas {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ctaPrimary {
+  padding: 0.6rem 1.4rem;
+  background: linear-gradient(135deg, #9b30ff, #ff2d9b);
+  color: #fff;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  transition: all 0.25s;
+  box-shadow: 0 0 24px rgba(180, 100, 255, 0.4);
+  white-space: nowrap;
+}
+
+.ctaPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(180, 100, 255, 0.65);
+}
+
+.ctaGhost {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(180, 100, 255, 0.3);
+  color: var(--text-dim);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ctaGhost:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.cornerLabel {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(180, 100, 255, 0.3);
+}
+
+/* esquina inferior izquierda */
+.cornerBL {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: rgba(180, 100, 255, 0.3);
+  letter-spacing: 0.15em;
+  z-index: 10;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .content {
+    width: 100%;
+    padding: 6rem 1.5rem 4rem;
+    justify-content: flex-end;
+    background: linear-gradient(to top, rgba(6,4,14,0.97) 0%, rgba(6,4,14,0.5) 60%, transparent 100%);
+  }
+
+  .bigLetter {
+    font-size: 55vw;
+    right: -1rem;
+    opacity: 0.5;
+  }
+
+  .sideLabel { display: none; }
+}

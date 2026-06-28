@@ -1,0 +1,64 @@
+.container {
+  position: relative;
+  height: 350vh;
+}
+
+.containerCompact {
+  position: relative;
+  height: 220vh;
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: #06040e;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  transform-origin: center center;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.overlayHero {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(6,4,14,0.92) 0%, rgba(6,4,14,0.5) 20%, transparent 45%, transparent 55%, rgba(6,4,14,0.65) 75%, rgba(6,4,14,0.97) 100%),
+    linear-gradient(to top, rgba(6,4,14,0.85) 0%, transparent 30%),
+    linear-gradient(to bottom, rgba(6,4,14,0.4) 0%, transparent 25%);
+}
+
+.overlayAbout {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(6,4,14,0.75) 0%, rgba(6,4,14,0.2) 40%, rgba(6,4,14,0.6) 100%),
+    linear-gradient(to top, rgba(6,4,14,0.92) 0%, transparent 40%),
+    linear-gradient(to bottom, rgba(6,4,14,0.5) 0%, transparent 25%);
+}
+
+.heroContent {
+  position: absolute;
+  inset: 0;
+  will-change: opacity;
+}
+
+.aboutContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  will-change: opacity, transform;
+}
