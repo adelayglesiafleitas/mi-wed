@@ -79,7 +79,7 @@ const typeLabel: Record<string, string> = {
 }
 
 function TimelineItem({ item, index }: { item: typeof items[0]; index: number }) {
-  const [ref, inView] = useInView()
+  const [ref, inView] = useInView<HTMLDivElement>()
   const isLeft = index % 2 === 0
 
   return (
