@@ -37,8 +37,7 @@ export default function Hero({ photoSrc }: HeroProps) {
         <div className={styles.content}>
 
           <div className={styles.heading}>
-            <p className={styles.headingSmall}>艺术家 · 工程师</p>
-            <h1 className={styles.headingBig}>
+<h1 className={styles.headingBig}>
               Alejandro<br />
               <em>Yglesia</em>
             </h1>

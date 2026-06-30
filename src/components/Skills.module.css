@@ -1,11 +1,15 @@
 .section {
   padding: 7rem 2rem;
   background: linear-gradient(180deg, transparent, rgba(180, 100, 255, 0.04) 50%, transparent);
+  position: relative;
+  overflow: hidden;
 }
 
 .container {
   max-width: 1100px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .label {

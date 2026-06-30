@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useInView } from '../hooks/useInView'
+import LogoCarousel from './LogoCarousel'
 import styles from './Skills.module.css'
 
 const groups = [
@@ -26,6 +27,7 @@ export default function Skills() {
 
   return (
     <section id="habilidades" className={styles.section} ref={ref}>
+      <LogoCarousel />
       <div className={styles.container}>
         <motion.div
           className={styles.label}

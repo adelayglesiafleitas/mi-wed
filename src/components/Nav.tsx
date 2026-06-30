@@ -5,7 +5,7 @@ import styles from './Nav.module.css'
 const links = [
   { label: 'Sobre mí', target: 'sobre-mi' },
   { label: 'Habilidades', target: 'habilidades' },
-  { label: 'Proyectos', target: 'proyectos' },
+  { label: 'Experiencia', target: 'timeline' },
   { label: 'Contacto', target: 'contacto' },
 ]
 
@@ -31,8 +31,9 @@ function scrollToSection(target: string) {
     scrollToContainer('habilidades', 0.05)
     return
   }
-  if (target === 'proyectos') {
-    scrollToContainer('habilidades', 0.88)
+  if (target === 'timeline') {
+    const el = document.getElementById('timeline')
+    if (el) window.scrollTo({ top: el.offsetTop, behavior: 'smooth' })
     return
   }
   if (target === 'contacto') {
